@@ -18,6 +18,29 @@ class Person:
             mom = f"{self.mom.name if self.mom is not None else '?'}"
             dad = f"{self.dad.name if self.dad is not None else '?'}"
             return f"{self.name} {span} mom: {mom}, dad: {dad}"
+
+    def is_parent_of(self, other):
+        """Return if this person is a parent of the other person."""
+        return other is not None and (other.mom is self or other.dad is self)
+
+    def is_child_of(self, other):
+        """Return if this person is a child of the other person."""
+        return other.is_parent_of(self)
+
+    def is_grandparent_of(self, other):
+        """Return if this person is a grandparent of another person."""
+        return other is not None and (
+            (other.mom is not None and self.is_parent_of(other.mom)) or
+            (other.dad is not None and self.is_parent_of(other.dad)))
+    
+    def print_family_tree(self, prefix="", level=0):
+        """Print the family tree starting from this person."""
+        indent = "    " * level
+        print(f"{prefix}{self.name} {self.born or '?'}-{self.died or '?'}")
+        if self.mom:
+            self.mom.print_family_tree(f"  {indent}mom: ", level + 1)
+        if self.dad:
+            self.dad.print_family_tree(f"  {indent}dad: ", level + 1)
     
 
 odi = Person("Odelie Copele", born="1824", died="1873")
@@ -43,17 +66,23 @@ pierre = Person("Pierre Fontaine", born="1818", died="1886")
 ernie = Person("Ernest Fontaine", born="1857", died="1919", mom=louise_a, dad=pierre)
 suzanne = Person("Suzanne Fontaine", born="1894", died="1979", mom=jeanne_p, dad=ernie)
 vittoria = Person("Vittoria Trusiano", born="1813", died="1880")
-francesco = Person("Francesco Alioto", born="c1813", died="c1880")
+francesco = Person("Francesco Alioto", born="1813", died="1880")
 maria = Person("Maria Alioto", born="1834", died=">1908", mom=vittoria, dad=francesco)
-concetta = Person("Concetta Buccafusca", born="c1795", died="1843")
-giuseppe = Person("Giuseppe Riggitano", born="c1786", died="1864")
-santo = Person("Santo Riggitano", born="1824", died="c1898", mom=concetta, dad=giuseppe)
+concetta = Person("Concetta Buccafusca", born="1795", died="1843")
+santi = Person("Santi Riggitano", born="c1754", died="1814")
+giuseppe = Person("Giuseppe Riggitano", born="1786", died="1864", dad=santi)
+santo = Person("Santo Riggitano", born="1824", died="1898", mom=concetta, dad=giuseppe)
 salvatore = Person("Salvatore Riggitano", born="1876", died="1960", mom=maria, dad=santo)
 louis = Person("Louis Prevost", born="1920", died="1997", mom=suzanne, dad=salvatore)
 leo = Person("Robert Prevost", born="1955", mom=mildred, dad=louis)
 adele = Person("Adele Martinez", mom=marie, dad=jacques)
 
 
-print(adele.is_sibling_of(joseph)) # should be true
-print(joseph.is_sibling_of(adele)) # should be true
-print(salvatore.is_sibling_of(louise)) # should be false
+
+p3 = Person("Marie Ramos")
+p4 = Person("Jacques Martinez")
+p1 = Person("Adele Martinez", mom=p3, dad=p4)
+p2 = Person("Joseph Martinez", mom=p3, dad=p4)
+print(p1.is_sibling_of(p2))
+
+leo.print_family_tree()

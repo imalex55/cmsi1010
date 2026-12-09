@@ -50,7 +50,7 @@ import re
 templates = [
     {
         "text": "Some :adjective :creature with a :weapon is eating :dessert.",
-        "author": "rtoal"
+        "author": "Alex"
     },
     {
         "text": "Look! There is a :adverb :adjective :noun :verb in :place.",
@@ -58,7 +58,7 @@ templates = [
     },
     {
         "text": "The :color :animal :past_tense_verb over the :adjective :plant.",
-        "author": "rtoal"
+        "author": "Alex"
     },
     {
         "text": "Dear :person, I am writing to tell you that your :noun has been "
@@ -68,7 +68,7 @@ templates = [
     {
         "text": "To make the perfect :food, first :verb the :noun, then add "
                 ":number cups of :liquid.",
-        "author": "rtoal"
+        "author": "Alex"
     },
     {
         "text": "Breaking news: a :adjective :profession was seen :verb_ing "
@@ -78,7 +78,7 @@ templates = [
     {
         "text": "My :family_member once :past_tense_verb a :adjective :animal "
                 "and now we are :adjective forever.",
-        "author": "rtoal"
+        "author": "Alex"
     },
     {
         "text": "Welcome to :place! Please keep your :body_part inside the "
@@ -88,7 +88,7 @@ templates = [
     {
         "text": "In the year :number, scientists discovered that :food is "
                 "really just a :adjective :noun in disguise.",
-        "author": "rtoal"
+        "author": "Alex"
     },
     {
         "text": "Once upon a time, a :adjective :profession named :person "
