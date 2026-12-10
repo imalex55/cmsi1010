@@ -1,30 +1,11 @@
-# ----------------------------------------------------------------------
-# This is the file data_structures_cardio.py
-#
-# The intent is to give you practice with tuples, lists, sets, and
-# dictionaries.
-#
-# Complete the functions below.
-#
-# Each function has a docstring that describes what it should do, but
-# please see the unit tests at the bottom of the file for more
-# specific examples of what each function should return. To run
-# the tests, you can use the command
-#
-#     python3 -m unittest data_structures_cardio.py
-#
-# (or python depending on your system).
-#
-# Remove this comment, and all of the "replace the pass statement..."
-# comments, prior to submission. You can, and should, add your own
-# comments, but please remove all the comments that are here now.
-# ----------------------------------------------------------------------
+from collections import Counter
 
 
 def third_element(t):
     if not isinstance(t, tuple):
+        raise TypeError("Need a tuple")
+    if len(t) < 3:
         raise IndexError("Input must have three or more elements")
-
     return t[2]
 
 
@@ -39,9 +20,9 @@ def reverse_pair(t):
 def middle_element_of_list(a):
     if not isinstance(a, list):
         raise TypeError("a must be a list")
-    if len(a) == 0:
-        raise ValueError("empty list has no middle element")
-    return a[len(a) // 2]
+    if not a:
+        raise IndexError("empty list has no middle element")
+    return a[(len(a) - 1) // 2]
 
 
 def unique_elements(a):
@@ -74,17 +55,14 @@ def is_disjoint(a, b):
     return a.isdisjoint(b)
 
 
-
 def most_frequent_value_or_values(d):
     if not isinstance(d, dict):
         raise TypeError("d must be a dictionary")
-    if len(d) == 0:
+    if not d:
         return set()
     counts = Counter(d.values())
     max_count = max(counts.values())
     winners = {value for value, count in counts.items() if count == max_count}
-    if len(winners) == 1:
-        return winners.pop()
     return winners
  
 
