@@ -38,28 +38,30 @@ def deal_one_five_card_hand():
 
 def deal(number_of_hands, cards_per_hand):
     if not isinstance(number_of_hands, int):
-        raise TypeError('Need an integer number of hands')
+        raise TypeError("Need an integer number of hands")
     if not isinstance(cards_per_hand, int):
-        raise TypeError('Need an integer number of cards per hand')
+        raise TypeError("Need an integer number of cards per hand")
     if number_of_hands <= 0:
-        raise ValueError('Too few hands')
+        raise ValueError("Too few hands")
     if cards_per_hand <= 0:
-        raise ValueError('Too few cards per hand')
+        raise ValueError("Too few cards per hand")
     if number_of_hands * cards_per_hand > 52:
-        raise ValueError('Not enough cards')
+        raise ValueError("Not enough cards")
     deck = shuffled_deck()
     all_hands = []
     for i in range(number_of_hands):
-        hand = set(deck[i*cards_per_hand: (i+1)*cards_per_hand])
+        start = i * cards_per_hand
+        end = start + cards_per_hand
+        hand = set(deck[start:end])
         all_hands.append(hand)
     return all_hands
 
 
 def poker_classification(hand):
     if not isinstance(hand, set):
-        raise TypeError('Hand must be a set for poker')
+        raise TypeError("Hand must be a set for poker")
     if not all(isinstance(card, Card) for card in hand):
-        raise TypeError('All items in hand must be Card objects')
+        raise TypeError("All items in hand must be Card objects")
     if len(hand) != 5:
         raise ValueError("Must have exactly 5 cards")
 
@@ -94,5 +96,6 @@ def poker_classification(hand):
         return "Two Pair"
     if counts == (2, 1, 1, 1):
         return "One Pair"
+
 
     return "High Card"

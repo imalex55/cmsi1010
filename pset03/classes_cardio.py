@@ -1,5 +1,6 @@
 import math
 
+
 class Rectangle:
     def __init__(self, width, height):
         self.width = width
@@ -14,7 +15,8 @@ class Rectangle:
     def __str__(self):
         return f"Rectangle({self.width} x {self.height})"
 
-class Circle: 
+
+class Circle:
     def __init__(self, radius):
         self.radius = radius
 
@@ -26,6 +28,7 @@ class Circle:
 
     def __str__(self):
         return f"Circle(radius={self.radius})"
+
 
 class Song:
     def __init__(self, title, artist, duration):
@@ -40,7 +43,7 @@ class Song:
         return f"{self.title} by {self.artist} ({self.duration}s)"
 
 
-class Playlist: 
+class Playlist:
     def __init__(self):
         self.songs = []
 
@@ -55,6 +58,7 @@ class Playlist:
         if not self.songs:
             return "Playlist is empty."
         return "|".join(str(song) for song in self.songs)
+
 
 def test_rectangle():
     rect = Rectangle(3, 4)
